@@ -1,108 +1,108 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site, telHref, waHref } from "@/lib/site";
 
-const nav = [
-  { href: "#servicios", label: "Servicios" },
-  { href: "#materiales", label: "Materiales" },
-  { href: "#zonas", label: "Zonas" },
-  { href: "#proceso", label: "Cómo empezamos" },
-  { href: "#preguntas", label: "Preguntas" },
+const enlaces = [
+  { href: "#modelo", texto: "El trato" },
+  { href: "#materiales", texto: "Materiales" },
+  { href: "#servicios", texto: "Servicios" },
+  { href: "#cobertura", texto: "Cobertura" },
+  { href: "#preguntas", texto: "Preguntas" },
 ];
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
+  const [abierto, setAbierto] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    document.body.style.overflow = abierto ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [abierto]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-6 px-5 sm:px-8">
-        <a href="#top" className="shrink-0" aria-label="Gren, inicio">
-          <Image src="/img/logo.png" alt="Gren — Hablamos verde" width={297} height={125} priority className="h-9 w-auto" />
+    <header className="sticky top-0 z-50 border-b border-hueso/10 bg-tinta/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[110rem] items-center gap-6 px-5 sm:px-8">
+        <a href="#contenido" className="flex shrink-0 items-center gap-2.5" aria-label={`${site.name} — inicio`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/logo.png" alt="Gren" width={78} height={26} className="h-[22px] w-auto" />
+          <span className="hidden text-[0.72rem] leading-tight text-acero sm:block">
+            {site.tagline}
+          </span>
         </a>
 
-        <nav aria-label="Principal" className="ml-auto hidden items-center gap-7 lg:flex">
-          {nav.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="text-[0.95rem] font-medium text-ink/75 transition-colors hover:text-forest"
-            >
-              {n.label}
-            </a>
-          ))}
+        <nav aria-label="Principal" className="ml-auto hidden lg:block">
+          <ul className="flex items-center gap-7">
+            {enlaces.map((e) => (
+              <li key={e.href}>
+                <a
+                  href={e.href}
+                  className="relative py-2 text-[0.9rem] font-medium text-hueso/75 transition-colors duration-150 hover:text-hueso"
+                >
+                  {e.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <a
             href={telHref}
-            className="hidden rounded-sm px-2 py-1 text-[0.95rem] font-semibold text-ink transition-colors hover:text-forest sm:block cifra"
+            className="hidden text-[0.9rem] font-semibold text-hueso transition-colors duration-150 hover:text-verde md:block"
           >
             {site.phone.display}
-          </a>
-          <a
-            href="#cotizar"
-            className="hidden rounded-sm bg-forest px-4 py-2.5 text-[0.9rem] font-semibold text-white transition-colors hover:bg-forest-dk sm:block"
-          >
-            Cotizar servicio
           </a>
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-sm border border-line bg-white px-3 py-2.5 text-[0.9rem] font-semibold text-ink transition-colors hover:border-forest hover:text-forest sm:hidden"
+            className="hidden bg-verde px-4 py-2.5 text-[0.88rem] font-semibold text-tinta transition-colors duration-150 hover:bg-hueso sm:block"
           >
-            WhatsApp
+            Cotizar
           </a>
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
+            onClick={() => setAbierto((v) => !v)}
+            aria-expanded={abierto}
             aria-controls="menu-movil"
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-line bg-white lg:hidden"
+            className="flex h-10 w-10 items-center justify-center text-hueso lg:hidden"
           >
-            <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
-            <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true" fill="none">
-              {open ? (
-                <path d="M2 2l14 10M16 2L2 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              ) : (
-                <path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" strokeWidth="2" />
-              )}
-            </svg>
+            <span className="sr-only">{abierto ? "Cerrar menú" : "Abrir menú"}</span>
+            <span aria-hidden className="relative block h-3.5 w-5">
+              <span
+                className={`absolute left-0 h-[2px] w-full bg-current transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  abierto ? "top-1.5 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-[2px] w-full bg-current transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  abierto ? "top-1.5 -rotate-45" : "top-3"
+                }`}
+              />
+            </span>
           </button>
         </div>
       </div>
 
-      <div
-        id="menu-movil"
-        hidden={!open}
-        className="border-t border-line bg-paper px-5 pb-6 pt-2 sm:px-8 lg:hidden"
-      >
-        <ul className="divide-y divide-line-soft">
-          {nav.map((n) => (
-            <li key={n.href}>
-              <a onClick={() => setOpen(false)} href={n.href} className="block py-3.5 text-lg font-semibold">
-                {n.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          onClick={() => setOpen(false)}
-          href="#cotizar"
-          className="mt-5 block rounded-sm bg-forest px-4 py-3.5 text-center font-semibold text-white"
-        >
-          Cotizar servicio
-        </a>
-      </div>
+      {abierto && (
+        <div id="menu-movil" className="border-t border-hueso/10 bg-tinta lg:hidden">
+          <ul className="mx-auto max-w-[110rem] px-5 pb-5 pt-2 sm:px-8">
+            {enlaces.map((e) => (
+              <li key={e.href} className="border-b border-hueso/10 last:border-0">
+                <a
+                  href={e.href}
+                  onClick={() => setAbierto(false)}
+                  className="rotulo block py-3.5 text-[1.5rem] text-hueso"
+                >
+                  {e.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

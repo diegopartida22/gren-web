@@ -1,365 +1,447 @@
 import Image from "next/image";
 import Header from "@/components/Header";
-import Calculadora from "@/components/Calculadora";
+import Motor from "@/components/Motor";
+import Boton from "@/components/Boton";
+import Bascula from "@/components/Bascula";
 import Cotizador from "@/components/Cotizador";
 import DatosEstructurados from "@/components/DatosEstructurados";
+import { preguntas, proceso, sectores, servicios } from "@/lib/contenido";
 import { materiales, site, telHref, waHref, zonas } from "@/lib/site";
-import { preguntas, servicios } from "@/lib/contenido";
 
-
-const sectores = [
-  { n: "Industrias y plantas", d: "Despunte de producción, empaque y chatarra" },
-  { n: "Comercios", d: "Cartón de recibo y residuo de mostrador" },
-  { n: "Fraccionamientos", d: "Recolección por calendario para condominios" },
-  { n: "Escuelas", d: "Contenedores por plantel y turno" },
-  { n: "Corporativos", d: "Archivo, papel y residuo de oficina" },
-  { n: "Constructoras", d: "Residuo de obra no peligroso y embalaje" },
-];
-
-const pasos = [
-  { t: "Visita y diagnóstico", d: "Vamos a tu planta o domicilio, vemos qué generas y cuánto espacio hay." },
-  { t: "Propuesta con números", d: "Te entregamos el costo del servicio y lo que te pagaríamos por tus materiales." },
-  { t: "Colocamos el equipo", d: "Dejamos contenedores o tambos en comodato y marcamos dónde va cada material." },
-  { t: "Arranca la ruta", d: "Pasamos el día acordado. Se pesa el material valorizable frente a tu personal." },
-  { t: "Bonificación en factura", d: "Al cierre del periodo, lo que valió tu material se descuenta de lo que pagas." },
-];
-
+const CAJA = "mx-auto w-full max-w-[110rem] px-5 sm:px-8";
 
 export default function Page() {
   return (
     <>
       <DatosEstructurados />
+      <Motor />
       <Header />
 
       <main id="contenido">
-        {/* ── Hero ─────────────────────────────────────────────── */}
-        <section id="top" className="border-b border-line">
-          <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 lg:pb-20 lg:pt-16">
-            {/* El titular ocupa todo el ancho: es lo único que compite con la calculadora. */}
-            <h1 className="rotulo text-[2.5rem] sm:text-[3.2rem] lg:text-[3.4rem] xl:text-[4rem]">
-              <span className="lg:block">Recolección de basura</span>{" "}
-              <span className="text-forest lg:block">para empresas en Guadalajara</span>
+        {/* ==================================================== portada ==== */}
+        <section className="relative isolate overflow-hidden bg-tinta">
+          {/* La foto ocupa su propia columna y sangra al borde derecho. El
+              titular se le encima por la izquierda, donde el velo la oscurece:
+              de ahí sale la sensación de capas. */}
+          <div className="grano absolute inset-y-0 right-0 w-full lg:w-[64%]">
+            <div data-parallax="14" className="absolute inset-x-0 -top-[9%] h-[118%]">
+              <Image
+                src="/img/hero.webp"
+                alt="Operador sacando una paca de cartón de la prensa en el andén de una bodega"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-r from-tinta via-tinta/78 to-tinta/30 lg:via-tinta/55 lg:to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/10 to-tinta/45" />
+          </div>
+
+          <div className={`${CAJA} relative pb-12 pt-14 sm:pt-20 lg:pb-16 lg:pt-24`}>
+            <h1
+              data-an="titular"
+              className="rotulo max-w-[17ch] text-[clamp(2.5rem,5.8vw,5.1rem)] text-hueso"
+            >
+              Recolección de residuos en Guadalajara que se paga con tu basura
             </h1>
 
-            <div className="mt-11 grid gap-11 lg:grid-cols-[1fr_1.02fr] lg:gap-16">
-              <div>
-                <p className="medida text-[1.15rem] leading-relaxed text-ink/80">
-                  Pasamos por tus residuos con ruta fija, te prestamos los contenedores y te compramos todo
-                  lo que se puede reciclar. Ese dinero se descuenta de tu factura, así que la recolección
-                  te cuesta menos de lo que crees.
-                </p>
+            <div data-an="hero-tras" className="an-sube mt-8 max-w-[36rem] lg:mt-11">
+              <p className="text-[1.06rem] leading-relaxed text-hueso/80 sm:text-[1.14rem]">
+                Ruta fija, contenedores en comodato y disposición en centros autorizados para
+                plantas, comercios, escuelas y condominios del área metropolitana. El cartón, la
+                chatarra y el plástico que separas se pesan en cada pasada y bajan tu factura.
+              </p>
 
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href="#cotizar"
-                    className="bg-forest px-6 py-3.5 font-semibold text-white transition-colors hover:bg-forest-dk"
-                  >
-                    Cotizar mi servicio
-                  </a>
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="border border-line bg-white px-6 py-3.5 font-semibold transition-colors hover:border-forest hover:text-forest"
-                  >
-                    Preguntar por WhatsApp
-                  </a>
-                </div>
-
-                <ul className="mt-10 space-y-3 border-t border-line pt-7 text-[0.98rem] text-muted">
-                  <li className="flex items-center gap-2.5">
-                    <Palomita /> Licencia ambiental otorgada por la SEMADET
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Palomita /> Disposición final en centros autorizados
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Palomita /> Contenedores y tambos en comodato
-                  </li>
-                </ul>
-
-                <div className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-8 sm:max-w-md">
-                  <figure className="min-w-0">
-                    <Image
-                      src="/img/contenedor.webp"
-                      alt="Contenedor metálico de Gren con las tapas abiertas, colocado en casa de un cliente"
-                      width={414}
-                      height={432}
-                      priority
-                      className="aspect-[4/3] w-full border border-line object-cover"
-                    />
-                    <figcaption className="mt-2.5 text-[0.88rem] font-semibold">Contenedor en comodato</figcaption>
-                  </figure>
-                  <figure className="min-w-0">
-                    <Image
-                      src="/img/tambo.webp"
-                      alt="Tambo metálico rotulado con el logotipo de Gren"
-                      width={414}
-                      height={432}
-                      className="aspect-[4/3] w-full border border-line object-cover"
-                    />
-                    <figcaption className="mt-2.5 text-[0.88rem] font-semibold">Tambos rotulados por material</figcaption>
-                  </figure>
-                  <p className="col-span-2 text-[0.92rem] leading-relaxed text-muted">
-                    Te prestamos el equipo mientras dure el contrato. Si tu volumen crece, lo cambiamos sin costo.
-                  </p>
-                </div>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Boton href={waHref} target="_blank" rel="noopener noreferrer" tono="solido">
+                  Pedir visita de diagnóstico
+                </Boton>
+                <Boton href="#modelo" tono="linea">
+                  Ver cómo baja la factura
+                </Boton>
               </div>
-
-              <Calculadora />
             </div>
           </div>
-        </section>
 
-        {/* ── Servicios ────────────────────────────────────────── */}
-        <section id="servicios" className="border-b border-line bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-            <div className="grid gap-5 sm:grid-cols-2 sm:gap-12 lg:items-end">
-              <h2 className="rotulo text-[2rem] sm:text-[2.5rem]">
-                Manejo integral de residuos, no nada más el camión
-              </h2>
-              <p className="text-[1.05rem] leading-relaxed text-muted sm:pb-1.5">
-                Seis servicios que normalmente tendrías que contratar por separado. Se cobran en una sola
-                factura y los cubre el mismo contrato.
-              </p>
-            </div>
-
-            <div className="mt-11 grid gap-x-12 gap-y-9 sm:grid-cols-2">
-              {servicios.map((s) => (
-                <div key={s.t} className="border-t-2 border-ink pt-4">
-                  <h3 className="text-[1.08rem] font-bold leading-snug">{s.t}</h3>
-                  <p className="mt-2 text-[0.97rem] leading-relaxed text-muted">{s.d}</p>
+          {/* Ficha del servicio: densidad de dato, no adorno. */}
+          <div className="relative border-t border-hueso/12 bg-tinta/70 backdrop-blur-sm">
+            <dl
+              data-an="hero-tras"
+              className={`${CAJA} grid grid-cols-2 gap-x-8 gap-y-5 py-5 text-[0.86rem] lg:grid-cols-4`}
+            >
+              {[
+                ["Cobertura", "5 municipios del AMG"],
+                ["Residuo", "No peligroso y de manejo especial"],
+                ["Equipo", "Contenedores y tambos en comodato"],
+                ["Permiso", "Licencia ambiental SEMADET"],
+              ].map(([k, v]) => (
+                <div key={k} className="min-w-0">
+                  <dt className="text-acero">{k}</dt>
+                  <dd className="mt-1 font-semibold leading-snug text-hueso">{v}</dd>
                 </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Marquesina: la lista de materiales corriendo, como el tablero de
+              una báscula. */}
+          <div className="relative border-y border-hueso/12 bg-tinta-2 py-3.5">
+            <div className="marquesina">
+              {[0, 1].map((copia) => (
+                <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0 items-center">
+                  {materiales.map((m) => (
+                    <li key={m.slug} className="flex items-center gap-3 whitespace-nowrap px-6">
+                      <span aria-hidden className="h-1.5 w-1.5 bg-verde" />
+                      <span className="rotulo rotulo-suelto text-[1.05rem] text-hueso/85">
+                        {m.nombre}
+                      </span>
+                      <span className="text-[0.82rem] text-acero">{m.detalle}</span>
+                    </li>
+                  ))}
+                </ul>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── Materiales ───────────────────────────────────────── */}
-        <section id="materiales" className="border-b border-line bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-            <div className="max-w-2xl">
-              <h2 className="rotulo text-[2rem] sm:text-[2.5rem]">Esto te lo compramos</h2>
-              <p className="mt-4 text-[1.05rem] leading-relaxed text-muted">
-                Lo pesamos al recogerlo y lo pagamos al precio de mercado del día. Único requisito: que
-                venga separado por tipo y sin contaminar.
+        {/* ==================================================== el trato ==== */}
+        <section id="modelo" className="relative bg-carton text-tinta">
+          <div className={`${CAJA} grid gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-24`}>
+            <div className="min-w-0">
+              <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)] text-tinta">
+                Un precio por el servicio.<br />Un abono por el material.
+              </h2>
+              <div data-an="sube" className="an-sube medida mt-6 space-y-4 text-[1.02rem] leading-relaxed text-tinta/80">
+                <p>
+                  El servicio se cobra por lo que generas: peso, volumen y frecuencia. Aparte, todo
+                  lo que se puede valorizar se pesa en el momento y se te compra.
+                </p>
+                <p>
+                  Al cierre del periodo esa compra se aplica como bonificación en la misma factura.
+                  Entre más ordenada esté la separación en tu piso, menos te cuesta el servicio.
+                </p>
+              </div>
+
+              <ul data-an="sube" className="an-sube mt-8 flex flex-col gap-px bg-tinta/20 text-[0.95rem]">
+                {[
+                  "Sin compra ni renta de contenedores",
+                  "Pesaje frente a tu personal en cada recolección",
+                  "Respaldo documental de disposición final",
+                ].map((t) => (
+                  <li key={t} className="flex items-center gap-3 bg-carton px-4 py-3.5">
+                    <span aria-hidden className="h-2 w-2 shrink-0 bg-tinta" />
+                    <span className="font-medium">{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div data-an="sube" className="an-sube min-w-0 shadow-[0_2px_0_0_rgba(22,21,15,0.25)]">
+              <Bascula />
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================== materiales ==== */}
+        <section
+          id="materiales"
+          data-riel
+          className="relative bg-tinta lg:h-screen lg:snap-x lg:snap-mandatory lg:overflow-x-auto lg:overflow-y-hidden lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
+        >
+          <div data-pista className="flex flex-col lg:h-screen lg:flex-row lg:flex-nowrap lg:items-center">
+            {/* Panel de entrada */}
+            <div className="shrink-0 px-5 py-16 sm:px-8 lg:w-[34rem] lg:py-0 lg:pl-[max(2rem,calc((100vw-110rem)/2+2rem))] lg:pr-16">
+              <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)] text-hueso">
+                Lo que te compramos
+              </h2>
+              <p data-an="sube" className="an-sube medida mt-5 text-[1.02rem] leading-relaxed text-hueso/70">
+                Seis materiales que hoy salen de tu piso como basura y que pesados y separados
+                valen dinero. Cada uno tiene su propia regla de entrada.
+              </p>
+              <p className="mt-7 hidden text-[0.85rem] text-acero lg:block">
+                Seis paneles, de izquierda a derecha.
               </p>
             </div>
 
-            <ul className="mt-11 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-              {materiales.map((m) => (
-                <li key={m.slug} className="min-w-0">
-                  <Image
-                    src={m.img}
-                    alt={`${m.nombre} recolectado por Gren`}
-                    width={360}
-                    height={360}
-                    className="aspect-square w-full border border-line object-cover"
-                  />
-                  <h3 className="mt-3 text-[1.02rem] font-bold">{m.nombre}</h3>
-                  <p className="mt-1 text-[0.86rem] leading-snug text-muted">{m.detalle}</p>
+            {materiales.map((m, i) => (
+              <article
+                key={m.slug}
+                data-panel
+                className="panel-material relative shrink-0 border-t border-hueso/12 lg:h-[84vh] lg:w-[min(34rem,72vw)] lg:snap-start lg:border-l lg:border-t-0"
+              >
+                <div className="grano relative h-[var(--alto)] overflow-hidden lg:h-full">
+                  <div data-panel-foto className="absolute inset-y-0 -left-[8%] h-full w-[116%]">
+                    <Image
+                      src={m.img}
+                      alt={`${m.nombre} — ${m.detalle}`}
+                      fill
+                      sizes="(min-width: 1024px) 34rem, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/35 to-transparent" />
+
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                    <p className="cifra text-[0.9rem] text-verde">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="rotulo mt-1 text-[clamp(2rem,4.4vw,3.1rem)] text-hueso">
+                      {m.nombre}
+                    </h3>
+                    <p className="medida-corta mt-2 text-[0.98rem] leading-snug text-hueso/85">
+                      {m.detalle}
+                    </p>
+                    <p className="medida-corta mt-3 border-t border-hueso/20 pt-3 text-[0.87rem] leading-snug text-acero">
+                      {m.nota}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+
+            <div className="shrink-0 border-t border-hueso/12 px-5 py-14 sm:px-8 lg:w-[26rem] lg:border-l lg:border-t-0 lg:py-0 lg:pl-12 lg:pr-[max(2rem,calc((100vw-110rem)/2+2rem))]">
+              <p className="rotulo rotulo-suelto text-[1.6rem] text-hueso">
+                ¿Sale algo que no está en la lista?
+              </p>
+              <p className="medida-corta mt-3 text-[0.98rem] leading-relaxed text-hueso/70">
+                Mándanos una foto por WhatsApp y te decimos si entra a valorización o si va a
+                disposición.
+              </p>
+              <Boton
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                tono="solido"
+                className="mt-6"
+              >
+                Mandar una foto
+              </Boton>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================== servicios ==== */}
+        <section id="servicios" className="relative overflow-hidden bg-hueso-2 text-tinta">
+          <div className="reticula absolute inset-0 text-tinta/70" aria-hidden />
+          <div className={`${CAJA} relative py-16 sm:py-20 lg:py-24`}>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+              <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)]">
+                Lo que entra en el contrato
+              </h2>
+              <p data-an="sube" className="an-sube medida self-end text-[1.02rem] leading-relaxed text-tinta/70">
+                Un solo proveedor para la recolección, el equipo, la disposición y el papeleo. No
+                hay que coordinar tres empresas para cerrar el ciclo del residuo.
+              </p>
+            </div>
+
+            <ul className="mt-12 grid gap-px bg-tinta/15 sm:grid-cols-2 lg:grid-cols-3">
+              {servicios.map((s) => (
+                <li
+                  key={s.t}
+                  data-an="sube"
+                  className="an-sube flex min-w-0 flex-col bg-hueso p-6 sm:p-7"
+                >
+                  <span className="inline-flex w-fit bg-tinta px-2.5 py-1 text-[0.76rem] font-semibold text-hueso">
+                    {s.p}
+                  </span>
+                  <h3 className="rotulo rotulo-suelto mt-4 text-[1.35rem]">{s.t}</h3>
+                  <p className="mt-2.5 text-[0.96rem] leading-relaxed text-tinta/70">{s.d}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* ── Sectores y zonas ─────────────────────────────────── */}
-        <section id="zonas" className="bg-forest-dk text-white">
-          <div className="mx-auto grid max-w-6xl gap-14 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-20">
-            <div>
-              <h2 className="rotulo text-[2rem] sm:text-[2.4rem]">A quién le recogemos</h2>
-              <ul className="mt-8 divide-y divide-white/15 border-y border-white/15">
-                {sectores.map((s) => (
-                  <li key={s.n} className="flex flex-col gap-y-1 py-3.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-6">
-                    <span className="text-[1.05rem] font-semibold">{s.n}</span>
-                    <span className="text-[0.88rem] text-white/60">{s.d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="rotulo text-[2rem] sm:text-[2.4rem]">Dónde pasamos</h2>
-              <p className="mt-4 max-w-md leading-relaxed text-white/70">
-                Guadalajara y su área metropolitana. Rutas propias, sin intermediarios.
-              </p>
-              <ul className="mt-8 space-y-5">
-                {zonas.map((z) => (
-                  <li key={z.nombre} className="border-l-2 border-sprout pl-4">
-                    <h3 className="text-[1.3rem] font-bold leading-tight">{z.nombre}</h3>
-                    <p className="mt-0.5 text-[0.88rem] text-white/60">{z.nota}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Proceso ──────────────────────────────────────────── */}
-        <section id="proceso" className="border-b border-line bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-            <h2 className="rotulo max-w-xl text-[2rem] sm:text-[2.5rem]">De la primera llamada a la primera ruta</h2>
-
-            <ol className="mt-11 grid gap-y-9 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-5 lg:gap-x-7">
-              {pasos.map((p, i) => (
-                <li key={p.t}>
-                  <div className="cifra flex h-9 w-9 items-center justify-center bg-forest text-[1.05rem] font-bold text-white">
-                    {i + 1}
-                  </div>
-                  <h3 className="mt-4 text-[1.05rem] font-bold leading-snug">{p.t}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.d}</p>
+        {/* ===================================================== proceso ==== */}
+        <section id="proceso" className="relative overflow-hidden bg-bosque text-hueso">
+          <div className="reticula absolute inset-0 text-hueso/50" aria-hidden />
+          <div className={`${CAJA} relative py-16 sm:py-20 lg:py-24`}>
+            <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)]">
+              Cómo arranca
+            </h2>
+            <ol className="mt-12 grid gap-px bg-hueso/20 md:grid-cols-2 lg:grid-cols-4">
+              {proceso.map((p, i) => (
+                <li key={p.t} data-an="sube" className="an-sube min-w-0 bg-bosque p-6 sm:p-7">
+                  <span className="cifra block text-[2.6rem] leading-none text-verde">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="rotulo rotulo-suelto mt-4 text-[1.3rem]">{p.t}</h3>
+                  <p className="mt-2.5 text-[0.96rem] leading-relaxed text-hueso/70">{p.d}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* ── Preguntas ────────────────────────────────────────── */}
-        <section id="preguntas" className="border-b border-line">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-20">
-            <div>
-              <h2 className="rotulo text-[2rem] sm:text-[2.5rem]">Lo que siempre nos preguntan</h2>
-              <p className="mt-4 leading-relaxed text-muted">
-                Si falta algo, márcanos al{" "}
-                <a href={telHref} className="cifra font-semibold text-forest underline underline-offset-2">
-                  {site.phone.display}
-                </a>
-                .
-              </p>
-              <a
-                href="#cotizar"
-                className="mt-7 inline-block bg-forest px-5 py-3 font-semibold text-white transition-colors hover:bg-forest-dk"
-              >
-                Pedir una visita
-              </a>
-            </div>
+        {/* =================================================== cobertura ==== */}
+        <section id="cobertura" className="relative bg-tinta">
+          <div className={`${CAJA} py-16 sm:py-20 lg:py-24`}>
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+              <div className="min-w-0">
+                <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)] text-hueso">
+                  Dónde pasamos
+                </h2>
+                <ul className="mt-8 flex flex-col gap-px bg-hueso/15">
+                  {zonas.map((z) => (
+                    <li
+                      key={z.nombre}
+                      data-an="sube"
+                      className="an-sube flex flex-col gap-y-0.5 bg-tinta py-3.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-6"
+                    >
+                      <span className="rotulo rotulo-suelto text-[1.45rem] text-hueso">
+                        {z.nombre}
+                      </span>
+                      <span className="text-[0.88rem] text-acero">{z.nota}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p data-an="sube" className="an-sube mt-6 text-[0.92rem] leading-relaxed text-acero">
+                  ¿Otro municipio del área metropolitana? Pregúntanos: buena parte del tiempo sí
+                  llegamos.
+                </p>
+              </div>
 
-            <div className="divide-y divide-line border-y border-line">
+              <div className="min-w-0">
+                <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)] text-hueso">
+                  A quién le servimos
+                </h2>
+                <ul className="mt-8 grid grid-cols-2 gap-px bg-hueso/15 sm:grid-cols-3">
+                  {sectores.map((s) => (
+                    <li key={s.t} data-an="sube" className="an-sube relative min-w-0 bg-tinta">
+                      <div className="grano relative aspect-4/3 overflow-hidden">
+                        <Image
+                          src={s.img}
+                          alt={s.t}
+                          fill
+                          sizes="(min-width: 640px) 18rem, 45vw"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-tinta/45" />
+                      </div>
+                      <div className="p-3.5">
+                        <h3 className="rotulo rotulo-suelto text-[1.02rem] text-hueso">{s.t}</h3>
+                        <p className="mt-1 text-[0.82rem] leading-snug text-acero">{s.d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================== preguntas ==== */}
+        <section id="preguntas" className="bg-carton-cl text-tinta">
+          <div className={`${CAJA} py-16 sm:py-20 lg:py-24`}>
+            <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)]">
+              Preguntas que siempre nos hacen
+            </h2>
+            <div className="mt-10 grid gap-x-14 border-t border-tinta/20 lg:grid-cols-2">
               {preguntas.map((p) => (
-                <details key={p.q} className="group py-4">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-[1.05rem] font-semibold [&::-webkit-details-marker]:hidden">
+                <details
+                  key={p.q}
+                  className="group min-w-0 border-b border-tinta/20 py-4 [&_summary::-webkit-details-marker]:hidden"
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-[1.04rem] font-semibold leading-snug">
                     {p.q}
                     <span
-                      aria-hidden="true"
-                      className="mt-1.5 shrink-0 text-forest transition-transform duration-200 group-open:rotate-45"
+                      aria-hidden
+                      className="relative mt-1.5 block h-3.5 w-3.5 shrink-0"
                     >
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                        <path d="M7 0v14M0 7h14" stroke="currentColor" strokeWidth="2" />
-                      </svg>
+                      <span className="absolute left-0 top-1.5 h-[2px] w-full bg-tinta" />
+                      <span className="absolute left-1.5 top-0 h-full w-[2px] bg-tinta transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-open:rotate-90" />
                     </span>
                   </summary>
-                  <p className="medida mt-3 pr-8 leading-relaxed text-muted">{p.a}</p>
+                  <p className="medida mt-3 text-[0.98rem] leading-relaxed text-tinta/75">{p.a}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── Cotizar ──────────────────────────────────────────── */}
-        <section id="cotizar" className="bg-white">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-20">
-            <div>
-              <h2 className="rotulo text-[2rem] sm:text-[2.5rem]">Pide tu cotización</h2>
-              <p className="medida mt-4 text-[1.05rem] leading-relaxed text-muted">
-                Déjanos tus datos y agendamos la visita de diagnóstico. Es gratis y de ahí sale el número
-                exacto de tu servicio.
+        {/* ==================================================== contacto ==== */}
+        <section id="cotizar" className="relative overflow-hidden bg-tinta">
+          <div className={`${CAJA} grid gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16 lg:py-24`}>
+            <div className="min-w-0">
+              <h2 data-an="sube" className="an-sube rotulo text-[clamp(2.1rem,5vw,3.9rem)] text-hueso">
+                Que pasen a ver tu piso
+              </h2>
+              <p data-an="sube" className="an-sube medida mt-5 text-[1.02rem] leading-relaxed text-hueso/70">
+                La visita no cuesta y no compromete a nada. Salimos de ahí con la frecuencia, el
+                equipo y los materiales que te podemos comprar.
               </p>
 
-              <dl className="mt-10 space-y-6 border-t border-line pt-8">
-                <div>
-                  <dt className="text-[0.85rem] text-muted">Teléfono</dt>
-                  <dd className="cifra mt-1 text-[1.35rem] font-bold">
-                    <a href={telHref} className="hover:text-forest">
-                      {site.phone.display}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[0.85rem] text-muted">WhatsApp</dt>
-                  <dd className="cifra mt-1 text-[1.35rem] font-bold">
-                    <a href={waHref} target="_blank" rel="noopener noreferrer" className="hover:text-forest">
-                      {site.whatsapp.display}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[0.85rem] text-muted">Correo</dt>
-                  <dd className="mt-1 text-[1.05rem] font-semibold">
-                    <a href={`mailto:${site.email}`} className="hover:text-forest">
-                      {site.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[0.85rem] text-muted">Oficinas</dt>
-                  <dd className="mt-1 leading-relaxed">
+              <dl data-an="sube" className="an-sube mt-9 flex flex-col gap-px bg-hueso/15 text-[0.95rem]">
+                {[
+                  ["WhatsApp", site.whatsapp.display, waHref],
+                  ["Teléfono", site.phone.display, telHref],
+                  ["Correo", site.email, `mailto:${site.email}`],
+                ].map(([k, v, href]) => (
+                  <div key={k} className="flex items-baseline justify-between gap-4 bg-tinta py-3">
+                    <dt className="text-acero">{k}</dt>
+                    <dd>
+                      <a
+                        href={href}
+                        className="font-semibold text-hueso transition-colors duration-150 hover:text-verde"
+                      >
+                        {v}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+                <div className="bg-tinta py-3">
+                  <dt className="text-acero">Oficina</dt>
+                  <dd className="mt-1 font-semibold leading-snug text-hueso">
                     {site.address.street}, {site.address.district}
                     <br />
-                    {site.address.city}, {site.address.state}, CP {site.address.zip}
+                    {site.address.city}, {site.address.state} {site.address.zip}
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <Cotizador />
+            <div data-an="sube" className="an-sube min-w-0">
+              <Cotizador />
+            </div>
           </div>
         </section>
       </main>
 
-      {/* ── Pie ────────────────────────────────────────────────── */}
-      <footer className="bg-ink pb-16 text-white/70 sm:pb-0">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <Image src="/img/logo.png" alt="Gren" width={297} height={125} className="h-11 w-auto" />
-              <p className="mt-4 max-w-xs text-[0.92rem] leading-relaxed">
-                Recolección y valorización de residuos no peligrosos en el área metropolitana de Guadalajara.
-              </p>
-            </div>
-            <nav aria-label="Pie de página" className="grid gap-2.5 text-[0.95rem]">
-              <a href="#servicios" className="hover:text-white">Servicios</a>
-              <a href="#materiales" className="hover:text-white">Materiales que compramos</a>
-              <a href="#zonas" className="hover:text-white">Zonas de servicio</a>
-              <a href="#preguntas" className="hover:text-white">Preguntas frecuentes</a>
-              <a href="#cotizar" className="hover:text-white">Cotizar</a>
-            </nav>
-            <div className="text-[0.95rem] leading-relaxed">
-              <a href={telHref} className="cifra block font-semibold text-white">{site.phone.display}</a>
-              <a href={`mailto:${site.email}`} className="mt-1 block hover:text-white">{site.email}</a>
-              <p className="mt-4">
-                {site.address.street}, {site.address.district}
-                <br />
-                {site.address.city}, {site.address.state}, CP {site.address.zip}
-              </p>
-            </div>
+      {/* ====================================================== pie ======== */}
+      <footer className="border-t border-hueso/12 bg-tinta-2 pb-20 sm:pb-0">
+        <div className={`${CAJA} flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between`}>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/logo.png" alt="Gren" width={104} height={35} className="h-8 w-auto" />
+            <p className="mt-3 text-[0.88rem] text-acero">
+              {site.legal} — {site.tagline}
+            </p>
           </div>
-          <p className="mt-12 border-t border-white/10 pt-6 text-[0.85rem]">
-            © {new Date().getFullYear()} {site.legal}. {site.tagline}.
+          <p className="medida-corta text-[0.85rem] leading-relaxed text-acero">
+            Recolección, transporte, valorización y disposición de residuos sólidos no peligrosos
+            en Guadalajara, Zapopan, Tlaquepaque, Tlajomulco y El Salto.
+          </p>
+          <p className="text-[0.8rem] text-acero-osc">
+            © {new Date().getFullYear()} {site.legal}
           </p>
         </div>
       </footer>
 
-      {/* Barra fija sólo en móvil: las dos acciones que importan. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] sm:hidden">
-        <a href={telHref} className="py-3.5 text-center font-semibold">Llamar</a>
+      {/* Barra de acción en móvil. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-hueso/15 bg-tinta/95 backdrop-blur-md pb-[env(safe-area-inset-bottom,0px)] sm:hidden">
+        <a href={telHref} className="flex-1 py-4 text-center text-[0.95rem] font-semibold text-hueso">
+          Llamar
+        </a>
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-forest py-3.5 text-center font-semibold text-white"
+          className="flex-1 bg-verde py-4 text-center text-[0.95rem] font-semibold text-tinta"
         >
           WhatsApp
         </a>
       </div>
     </>
-  );
-}
-
-function Palomita() {
-  return (
-    <svg width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true" className="shrink-0 text-forest">
-      <path d="M1 6.2L5.2 10.4L14 1.6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
-    </svg>
   );
 }

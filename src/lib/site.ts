@@ -44,10 +44,46 @@ export const zonas = [
 ] as const;
 
 export const materiales = [
-  { slug: "carton", nombre: "Cartón", img: "/img/carton.webp", detalle: "Corrugado, cajas y despuntes de empaque." },
-  { slug: "papel", nombre: "Papel", img: "/img/papel.webp", detalle: "Archivo, bond, revolución y recorte de imprenta." },
-  { slug: "chatarra", nombre: "Chatarra", img: "/img/chatarra.webp", detalle: "Fierro, lámina, perfil, viruta y no ferrosos." },
-  { slug: "plastico", nombre: "Plástico", img: "/img/plastico.webp", detalle: "PET, HDPE, polipropileno y purgas limpias." },
-  { slug: "playo", nombre: "Playo y bolsa", img: "/img/playo.webp", detalle: "Emplaye de tarima, bolsa y película de embalaje." },
-  { slug: "tarimas", nombre: "Tarimas", img: "/img/tarimas.webp", detalle: "Madera de embalaje, huacales y tarima rota." },
+  {
+    slug: "carton",
+    nombre: "Cartón",
+    img: "/img/m-carton.webp",
+    detalle: "Corrugado, cajas y despuntes de empaque.",
+    nota: "El que más volumen ocupa y el que más rápido se nota cuando deja de irse a la basura.",
+  },
+  {
+    slug: "chatarra",
+    nombre: "Chatarra",
+    img: "/img/m-chatarra.webp",
+    detalle: "Fierro, lámina, perfil, viruta y no ferrosos.",
+    nota: "Poco bulto y mucho peso: es el material que más mueve la bonificación.",
+  },
+  {
+    slug: "plastico",
+    nombre: "Plástico",
+    img: "/img/m-plastico.webp",
+    detalle: "PET, HDPE, polipropileno y purgas limpias.",
+    nota: "Entra limpio y sin mezclar resinas. La purga de máquina también cuenta.",
+  },
+  {
+    slug: "papel",
+    nombre: "Papel y archivo",
+    img: "/img/m-papel.webp",
+    detalle: "Archivo, bond, revolución y recorte de imprenta.",
+    nota: "Si es documentación confidencial, se destruye antes de integrarse.",
+  },
+  {
+    slug: "playo",
+    nombre: "Playo y bolsa",
+    img: "/img/m-playo.webp",
+    detalle: "Emplaye de tarima, bolsa y película de embalaje.",
+    nota: "Sale de cada tarima que recibes. Junto, seco y sin cinta.",
+  },
+  {
+    slug: "tarimas",
+    nombre: "Tarimas",
+    img: "/img/m-tarimas.webp",
+    detalle: "Madera de embalaje, huacales y tarima rota.",
+    nota: "La tarima rota deja de ser un estorbo en el patio.",
+  },
 ] as const;
