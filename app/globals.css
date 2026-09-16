@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * Paleta y tipografía del sitio.
+ *
+ * El verde de la marca (#00A114, sacado del logo) es bonito pero se queda en
+ * 4.2:1 contra blanco, o sea que reprueba AA para texto. Por eso hay dos
+ * verdes: el de marca para manchas de color y el `verde` más oscuro para todo
+ * lo que lleva texto encima o es texto. No son un capricho de diseño, son la
+ * diferencia entre pasar y no pasar contraste.
+ */
+@theme {
+  --color-hueso: #f7f7f4;
+  --color-verde: #007a12;
+  --color-verde-marca: #00a114;
+  --color-verde-oscuro: #0b3d17;
+  --color-verde-tenue: #eaf5ec;
+  --color-tinta: #15191b;
+  --color-gris: #5c6560;
+  --color-borde: #e6e7e2;
+
+  --font-titulo: var(--fuente-titulo), ui-sans-serif, system-ui, sans-serif;
+  --font-cuerpo: var(--fuente-cuerpo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* El encabezado queda fijo: sin esto, al saltar a #servicios el título se
+       esconde debajo de la barra. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-tinta);
+    font-family: var(--font-cuerpo);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Foco visible y consistente en todo: el anillo del navegador cambia de
+     forma según el elemento y en fondos claros a veces casi no se ve. */
+  :focus-visible {
+    outline: 2px solid var(--color-verde);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Ningún elemento puede empujar el ancho de la página. Es la red de
+     seguridad contra el scroll horizontal, no el arreglo: el arreglo es que
+     los anchos estén bien. */
+  body {
+    overflow-x: clip;
+  }
+}
+
+/*
+ * Estado inicial de las animaciones de entrada.
+ *
+ * La clase `anim` la pone un script en línea en el <head> antes del primer
+ * pintado. Si el visitante trae JavaScript apagado el script no corre, la
+ * clase no existe y el contenido se ve completo desde el principio: nunca hay
+ * texto invisible esperando una animación que no va a llegar.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .anim [data-anim] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
