@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { sitio, enlaceWhatsapp } from "@/contenido/sitio";
+import Boton from "./Boton";
 import {
   COTIZACION_VACIA,
   FRECUENCIAS,
@@ -178,20 +179,13 @@ export default function Formulario() {
         </p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={sitio.telefono.enlace}
-            className="rounded-xl bg-verde px-6 py-3.5 text-center font-semibold text-white transition-colors duration-200 hover:bg-verde-oscuro"
-          >
-            Llamar {sitio.telefono.visible}
-          </a>
-          <a
+          <Boton href={sitio.telefono.enlace}>Llamar {sitio.telefono.visible}</Boton>
+          <Boton
             href={enlaceWhatsapp(listo.correoEnviado ? undefined : resumen(datos))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl border border-borde px-6 py-3.5 text-center font-semibold text-tinta transition-colors duration-200 hover:border-tinta"
+            variante="secundario"
           >
             Escribir por WhatsApp
-          </a>
+          </Boton>
         </div>
 
         {!listo.correoEnviado && (
@@ -476,21 +470,13 @@ export default function Formulario() {
 
         <div className="mt-8 flex items-center gap-3">
           {paso > 0 && (
-            <button
-              type="button"
-              onClick={() => irAPaso(paso - 1)}
-              className="rounded-xl border border-borde px-5 py-3.5 font-semibold text-tinta transition-colors duration-200 hover:border-tinta"
-            >
+            <Boton variante="secundario" onClick={() => irAPaso(paso - 1)}>
               Atrás
-            </button>
+            </Boton>
           )}
-          <button
-            type="submit"
-            disabled={enviando}
-            className="rounded-xl bg-verde px-6 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-verde-oscuro disabled:opacity-60"
-          >
+          <Boton tipo="submit" disabled={enviando} flecha={!ultimo}>
             {ultimo ? (enviando ? "Enviando…" : "Enviar solicitud") : "Continuar"}
-          </button>
+          </Boton>
         </div>
       </form>
     </div>

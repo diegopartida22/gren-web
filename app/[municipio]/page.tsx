@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { municipios, municipioPorSlug } from "@/contenido/municipios";
 import { materiales, servicios, sitio, enlaceWhatsapp } from "@/contenido/sitio";
+import Boton from "@/componentes/Boton";
 
 // Sólo existen las cinco páginas de `municipios`. Sin esto, cualquier
 // dirección inventada entraría a esta plantilla y Google acabaría indexando
@@ -80,7 +81,7 @@ export default async function PaginaMunicipio({
 
       <section className="border-b border-borde">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div data-anim data-anim-grupo>
+          <div data-entrada>
             <nav aria-label="Ruta de navegación" className="text-[0.9rem] text-gris">
               <Link href="/" className="transition-colors duration-200 hover:text-verde">
                 Inicio
@@ -95,31 +96,26 @@ export default async function PaginaMunicipio({
             <p className="mt-6 max-w-xl text-lg text-gris">{m.entrada}</p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/#cotizar"
-                className="rounded-xl bg-verde px-6 py-3.5 text-center font-semibold text-white transition-colors duration-200 hover:bg-verde-oscuro"
-              >
+              <Boton href="/#cotizar" flecha>
                 Cotizar en {m.corto}
-              </Link>
-              <a
-                href={sitio.telefono.enlace}
-                className="rounded-xl border border-borde bg-white px-6 py-3.5 text-center font-semibold text-tinta transition-colors duration-200 hover:border-tinta"
-              >
+              </Boton>
+              <Boton href={sitio.telefono.enlace} variante="secundario">
                 Llamar {sitio.telefono.visible}
-              </a>
+              </Boton>
             </div>
           </div>
 
-          <div data-anim>
-            <Image
-              src="/img/hero.webp"
-              alt={`Operación de recolección y acopio de materiales de Gren, que da servicio en ${m.nombre}`}
-              width={2400}
-              height={1500}
-              priority
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="aspect-[4/3] w-full rounded-2xl object-cover"
-            />
+          <div className="relative overflow-hidden rounded-2xl">
+            <div data-parallax="0.05" className="relative aspect-[4/3] w-full">
+              <Image
+                src="/img/hero.webp"
+                alt={`Operación de recolección y acopio de materiales de Gren, que da servicio en ${m.nombre}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="scale-[1.06] object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -166,11 +162,14 @@ export default async function PaginaMunicipio({
             {servicios.map((s) => (
               <article
                 key={s.titulo}
-                className={
+                className={[
+                  "rounded-2xl border p-6 transition-[border-color,box-shadow,transform] duration-200 ease-out",
+                  "hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-24px_rgba(21,25,27,0.7)]",
+                  "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
                   s.destacado
-                    ? "rounded-2xl border border-verde/20 bg-verde-tenue p-6"
-                    : "rounded-2xl border border-borde bg-white p-6"
-                }
+                    ? "border-verde/25 bg-verde-tenue hover:border-verde/50"
+                    : "border-borde bg-white hover:border-verde/40",
+                ].join(" ")}
               >
                 <h3 className="text-lg font-semibold">{s.titulo}</h3>
                 <p className="mt-2 text-[0.975rem] text-gris">{s.texto}</p>
@@ -193,15 +192,17 @@ export default async function PaginaMunicipio({
           >
             {materiales.map((mat) => (
               <li key={mat.nombre}>
-                <figure>
-                  <Image
-                    src={mat.imagen}
-                    alt={mat.alt}
-                    width={1400}
-                    height={1866}
-                    sizes="(min-width: 1024px) 190px, 45vw"
-                    className="aspect-[3/4] w-full rounded-xl object-cover"
-                  />
+                <figure className="group">
+                  <div className="overflow-hidden rounded-xl">
+                    <Image
+                      src={mat.imagen}
+                      alt={mat.alt}
+                      width={1400}
+                      height={1866}
+                      sizes="(min-width: 1024px) 190px, 45vw"
+                      className="aspect-[3/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  </div>
                   <figcaption className="mt-2 text-[0.9rem] font-medium">
                     {mat.nombre}
                   </figcaption>
@@ -247,12 +248,11 @@ export default async function PaginaMunicipio({
               </a>
               .
             </p>
-            <Link
-              href="/#cotizar"
-              className="mt-7 inline-block rounded-xl bg-verde px-6 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-verde-oscuro"
-            >
-              Cotizar mi recolección
-            </Link>
+            <div className="mt-7">
+              <Boton href="/#cotizar" flecha>
+                Cotizar mi recolección
+              </Boton>
+            </div>
           </div>
 
           <div data-anim className="mt-14">
@@ -264,7 +264,7 @@ export default async function PaginaMunicipio({
                 <li key={o.slug}>
                   <Link
                     href={`/${o.slug}`}
-                    className="inline-block rounded-xl border border-borde bg-white px-4 py-2.5 text-[0.95rem] font-medium transition-colors duration-200 hover:border-verde"
+                    className="inline-block rounded-xl border border-borde bg-white px-4 py-2.5 text-[0.95rem] font-medium transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-verde hover:shadow-[0_12px_26px_-18px_rgba(21,25,27,0.7)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     {o.nombre}
                   </Link>

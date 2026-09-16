@@ -25,6 +25,9 @@
 
 @layer base {
   html {
+    /* Respaldo para cuando Lenis no corre (sin JavaScript, o si la persona
+       pidió menos movimiento). Cuando Lenis arranca lo apaga él mismo, porque
+       dos suavizados encimados pelean y el salto queda a medias. */
     scroll-behavior: smooth;
     /* El encabezado queda fijo: sin esto, al saltar a #servicios el título se
        esconde debajo de la barra. */
@@ -76,6 +79,30 @@
 }
 
 /*
+ * Reglas de Lenis.
+ *
+ * Van copiadas de `lenis/dist/lenis.css` en vez de importarse: son cinco
+ * renglones y así no se mete otra hoja de estilo en la cascada de Tailwind.
+ * `height: auto` es la que importa; sin ella el cálculo del alto se rompe.
+ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/*
  * Estado inicial de las animaciones de entrada.
  *
  * La clase `anim` la pone un script en línea en el <head> antes del primer
@@ -84,8 +111,14 @@
  * texto invisible esperando una animación que no va a llegar.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .anim [data-anim] {
+  .anim [data-anim],
+  .anim [data-entrada] > * {
     opacity: 0;
+  }
+
+  /* La línea que une los pasos de "Cómo funciona" se dibuja sola al entrar. */
+  .anim [data-linea] {
+    transform: scaleX(0);
   }
 }
 

@@ -63,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#contenido"
+          // Este brinca y mueve el foco; no tiene que pasear por la página.
+          data-salto-directo
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-verde focus:px-4 focus:py-2 focus:text-white"
         >
           Saltar al contenido

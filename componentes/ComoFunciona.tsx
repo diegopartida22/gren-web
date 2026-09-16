@@ -12,24 +12,39 @@ export default function ComoFunciona() {
           </p>
         </div>
 
-        <ol
-          data-anim
-          data-anim-grupo
-          className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
-        >
-          {pasos.map((paso, i) => (
-            <li key={paso.titulo}>
-              <span
-                className="font-titulo text-3xl font-semibold text-verde-marca"
-                aria-hidden="true"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-lg font-semibold">{paso.titulo}</h3>
-              <p className="mt-2 text-[0.975rem] text-gris">{paso.texto}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="relative mt-12">
+          {/*
+            La línea que une los cuatro pasos. Se dibuja sola de izquierda a
+            derecha cuando la sección entra en pantalla, y sólo existe en
+            escritorio: en teléfono los pasos van uno debajo de otro y una línea
+            horizontal no significaría nada. Es decorativa, por eso va oculta
+            para el lector de pantalla.
+          */}
+          <span
+            data-linea
+            aria-hidden="true"
+            className="absolute top-[0.9rem] right-0 left-0 hidden h-px origin-left bg-borde lg:block"
+          />
+
+          <ol
+            data-anim
+            data-anim-grupo
+            className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+          >
+            {pasos.map((paso, i) => (
+              <li key={paso.titulo}>
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-verde text-[0.8rem] font-semibold text-white ring-[6px] ring-hueso"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold">{paso.titulo}</h3>
+                <p className="mt-2 text-[0.975rem] text-gris">{paso.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

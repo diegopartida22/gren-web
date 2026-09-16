@@ -3,7 +3,7 @@ import Formulario from "./Formulario";
 
 export default function Cotizar() {
   return (
-    <section id="cotizar" className="scroll-mt-24 bg-hueso">
+    <section id="cotizar" className="bg-hueso">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div data-anim data-anim-grupo>
@@ -41,7 +41,7 @@ export default function Cotizar() {
             </div>
           </div>
 
-          <div data-anim>
+          <div data-anim="escala">
             <Formulario />
           </div>
         </div>

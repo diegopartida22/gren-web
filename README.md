@@ -29,14 +29,30 @@ que dispara las animaciones.
 ```
 app/                 rutas (portada, 5 municipios, legales, API, sitemap, robots)
 componentes/         secciones y piezas de interfaz
+componentes/Boton.tsx        el botón del sitio, con sus variantes
+componentes/Animaciones.tsx  TODO el movimiento del sitio, en un archivo
 contenido/sitio.ts   TODO el texto y los datos de contacto editables
 contenido/municipios.ts  el contenido propio de cada página de municipio
 lib/cotizacion.ts    opciones y validación del formulario (la usan cliente y servidor)
+lib/scroll.ts        puente para frenar el scroll desde el encabezado
 public/img/          fotos
 ```
 
 **Para cambiar textos, teléfonos o datos de la empresa no hace falta tocar un
 componente: todo vive en `contenido/`.**
+
+## El movimiento
+
+Lenis para el scroll y GSAP para las transiciones, los dos arrancados desde
+`componentes/Animaciones.tsx`. Las secciones son componentes de servidor y sólo
+se marcan con atributos (`data-anim`, `data-entrada`, `data-parallax`,
+`data-acordeon`); ese archivo los busca y los anima desde afuera, así que
+agregar movimiento a una sección nueva es poner un atributo, no volverla
+cliente.
+
+Con `prefers-reduced-motion: reduce` no arranca nada: ni Lenis, ni parallax, ni
+entradas. Sin JavaScript tampoco: el contenido se ve completo y el acordeón
+sigue siendo un `<details>` nativo.
 
 ## El formulario
 

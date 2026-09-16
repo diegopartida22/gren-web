@@ -103,6 +103,56 @@ export const servicios = [
   },
 ];
 
+/**
+ * Las tres cosas que Gren repite en cada llamada. Van debajo del hero, cortas,
+ * porque ahí sirven de resumen; desarrolladas están en "Por qué Gren".
+ */
+export const ventajas = [
+  "Contenedores prestados, sin costo",
+  "Comprobante de cada visita",
+  "Te pagamos el material reciclable",
+];
+
+/**
+ * A quién le da servicio Gren.
+ *
+ * Los cinco giros salen de los que ya trae el formulario de cotización. Cada
+ * uno dice algo que sólo aplica a ese giro: si el texto sirve igual para todos,
+ * la sección no está informando, está rellenando.
+ */
+export const sectores = [
+  {
+    nombre: "Industria y manufactura",
+    icono: "industria",
+    texto:
+      "Cartón, playo, tarima y chatarra por toneladas. Dos o tres pasadas por semana, y contenedor fijo que se cambia cuando se llena.",
+  },
+  {
+    nombre: "Oficinas y corporativos",
+    icono: "oficina",
+    texto:
+      "Archivo, cartón de paquetería y envase. Nos coordinamos con administración del edificio y entramos por el andén de carga.",
+  },
+  {
+    nombre: "Escuelas y universidades",
+    icono: "escuela",
+    texto:
+      "Mucho volumen en clases y casi nada en vacaciones. La frecuencia se ajusta al calendario, no al revés.",
+  },
+  {
+    nombre: "Comercios y restaurantes",
+    icono: "comercio",
+    texto:
+      "Poco espacio y material todos los días. Se empieza con tambos y una pasada semanal, y de ahí se ajusta.",
+  },
+  {
+    nombre: "Condominios y fraccionamientos",
+    icono: "condominio",
+    texto:
+      "Un punto de acopio en área común: los vecinos separan ahí y la administración deja de lidiar con el cartón en la caseta.",
+  },
+];
+
 export const pasos = [
   {
     titulo: "Nos cuentas qué generas",

@@ -37,6 +37,9 @@ consistentes, pero no son de Gren. Lo ideal es cambiarlas por fotos de su
 operación, sobre todo:
 
 - La del hero.
+- Más fotos como la del tambo (`public/img/tambo.webp`): es la única del sitio
+  que sí es de Gren, se rescató del historial y por eso la banda de comodato
+  la muestra chica, es de 414 × 432 px.
 - Una de los contenedores en comodato: se buscaron en Commons y Openverse y no
   hay ninguna aprovechable (contenedores municipales europeos, o con logo de
   otra empresa encima). Por eso hoy no hay foto de contenedor en la portada.

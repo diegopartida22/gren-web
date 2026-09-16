@@ -2,7 +2,7 @@ import { servicios } from "@/contenido/sitio";
 
 export default function Servicios() {
   return (
-    <section id="servicios" className="scroll-mt-24 border-b border-borde">
+    <section id="servicios" className="border-b border-borde">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         <div data-anim className="max-w-2xl">
           <h2 className="text-3xl font-semibold sm:text-4xl">Lo que hacemos</h2>
@@ -20,13 +20,19 @@ export default function Servicios() {
           {servicios.map((s) => (
             <article
               key={s.titulo}
-              className={
+              className={[
+                "group rounded-2xl border p-6",
+                // La levantada es la misma en todas las tarjetas del sitio:
+                // 2 px y una sombra que se abre hacia abajo.
+                "transition-[border-color,box-shadow,transform] duration-200 ease-out",
+                "hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-24px_rgba(21,25,27,0.7)]",
+                "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
                 // La tarjeta de comodato lleva fondo para que destaque sin
                 // necesidad de un cintillo ni de letras más grandes.
                 s.destacado
-                  ? "rounded-2xl border border-verde/20 bg-verde-tenue p-6"
-                  : "rounded-2xl border border-borde bg-white p-6"
-              }
+                  ? "border-verde/25 bg-verde-tenue hover:border-verde/50"
+                  : "border-borde bg-white hover:border-verde/40",
+              ].join(" ")}
             >
               <h3 className="text-lg font-semibold">{s.titulo}</h3>
               <p className="mt-2 text-[0.975rem] text-gris">{s.texto}</p>

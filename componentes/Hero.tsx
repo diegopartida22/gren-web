@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { sitio, municipios } from "@/contenido/sitio";
+import { sitio, municipios, ventajas } from "@/contenido/sitio";
+import Boton from "./Boton";
 
 export default function Hero() {
   return (
@@ -10,49 +10,85 @@ export default function Hero() {
           El texto va sobre fondo blanco y la foto al lado, no debajo del
           titular. Encimar texto sobre foto obliga a oscurecer la imagen para
           que se lea, y ahí se pierde tanto la foto como el contraste.
+
+          `data-entrada` escalona a los hijos al cargar, sin esperar scroll:
+          esto ya está en pantalla cuando la página abre.
         */}
-        <div data-anim data-anim-grupo>
-          <h1 className="text-[2.35rem] leading-[1.08] font-semibold sm:text-5xl lg:text-[3.4rem]">
+        <div data-entrada>
+          <p className="flex items-center gap-2 text-[0.95rem] font-medium text-verde">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-verde-marca"
+            />
+            Guadalajara y zona metropolitana
+          </p>
+
+          <h1 className="mt-4 text-[2.35rem] leading-[1.08] font-semibold sm:text-5xl lg:text-[3.4rem]">
             Pasamos por los residuos de tu empresa el día que acordamos.
           </h1>
+
           <p className="mt-6 max-w-xl text-lg text-gris">
-            Recolección de residuos no peligrosos en Guadalajara y su zona
-            metropolitana. Te prestamos los contenedores sin costo y te pagamos el
-            material que se puede reciclar.
+            Recolección de residuos no peligrosos para empresas, escuelas,
+            oficinas y condominios. Te prestamos los contenedores sin costo y te
+            pagamos el material que se puede reciclar.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="#cotizar"
-              className="rounded-xl bg-verde px-6 py-3.5 text-center font-semibold text-white transition-colors duration-200 hover:bg-verde-oscuro"
-            >
+            <Boton href="#cotizar" flecha>
               Cotizar mi recolección
-            </Link>
-            <a
-              href={sitio.telefono.enlace}
-              className="rounded-xl border border-borde bg-white px-6 py-3.5 text-center font-semibold text-tinta transition-colors duration-200 hover:border-tinta"
-            >
+            </Boton>
+            <Boton href={sitio.telefono.enlace} variante="secundario">
               Llamar {sitio.telefono.visible}
-            </a>
+            </Boton>
           </div>
 
-          <p className="mt-7 text-[0.95rem] text-gris">
+          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2.5">
+            {ventajas.map((v) => (
+              <li key={v} className="flex items-center gap-2 text-[0.925rem] text-gris">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  aria-hidden="true"
+                  className="shrink-0 text-verde"
+                >
+                  <path
+                    d="M3.5 9.5l3.5 3.5 7.5-8"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {v}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 text-[0.9rem] text-gris/80">
             {municipios.map((m) => m.corto).join(" · ")}
           </p>
         </div>
 
-        <div data-anim className="relative">
-          <Image
-            src="/img/hero.webp"
-            alt="Montacargas acomodando pacas de cartón en la bodega de Gren"
-            width={2400}
-            height={1500}
-            priority
-            // Se carga sin diferir porque es lo primero que se ve; los tamaños
-            // evitan que el navegador baje 2400 px para una columna de 600.
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[4/5]"
-          />
+        {/* El marco recorta y la capa de adentro se mueve: así el parallax no
+            deja franjas vacías arriba o abajo de la foto. */}
+        <div className="relative overflow-hidden rounded-2xl">
+          <div
+            data-parallax="0.05"
+            className="relative aspect-[4/3] w-full lg:aspect-[4/5]"
+          >
+            <Image
+              src="/img/hero.webp"
+              alt="Montacargas acomodando pacas de cartón en la bodega de Gren"
+              fill
+              priority
+              // Se carga sin diferir porque es lo primero que se ve; los tamaños
+              // evitan que el navegador baje 2400 px para una columna de 600.
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="scale-[1.06] object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>
